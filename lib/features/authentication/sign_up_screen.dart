@@ -35,7 +35,7 @@ class TwitterOnboardingExactScreen extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: BoxConstraints.tightFor(width: maxW),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  padding: const EdgeInsets.symmetric(horizontal: 30),
                   child: _Body(goCreate: _goCreate, goLogin: _goLogin),
                 ),
               ),
@@ -44,18 +44,20 @@ class TwitterOnboardingExactScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: Container(
-        color: Colors.grey.shade100,
-        padding: const EdgeInsets.symmetric(
-          vertical: 32,
-          horizontal: 24,
+        color: Colors.transparent,
+        height: 120,
+        padding: const EdgeInsets.only(
+          bottom: 32,
+          left: 30,
+          right: 30,
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             const Text(
               'Have an account already?',
               style: TextStyle(
-                fontSize: 15,
+                fontSize: 13,
               ),
             ),
             const SizedBox(width: 5),
@@ -64,7 +66,7 @@ class TwitterOnboardingExactScreen extends StatelessWidget {
               child: const Text(
                 'Log in',
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: TwitterOnboardingExactScreen._twitterBlue,
                 ),
@@ -86,15 +88,18 @@ class _Body extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 16),
 
         // 상단 트위터 로고
-        const Icon(
-          FontAwesomeIcons.twitter,
-          size: 32,
-          color: TwitterOnboardingExactScreen._twitterBlue,
+        const Align(
+          alignment: Alignment.topCenter,
+          child: Icon(
+            FontAwesomeIcons.twitter,
+            size: 32,
+            color: TwitterOnboardingExactScreen._twitterBlue,
+          ),
         ),
 
         // 큰 여백 (스크린샷 비율 맞춤)
@@ -103,7 +108,7 @@ class _Body extends StatelessWidget {
         // 헤드라인 (굵고 크게, line-height 낮게)
         const Text(
           "See what's happening\nin the world right now.",
-          textAlign: TextAlign.center,
+          textAlign: TextAlign.left,
           style: TextStyle(
             fontSize: 29,
             fontWeight: FontWeight.w800,
@@ -189,7 +194,7 @@ class _PillOutlinedButton extends StatelessWidget {
           elevation: 0,
           surfaceTintColor: Colors.transparent,
           backgroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 0),
           side: const BorderSide(
             color: TwitterOnboardingExactScreen._border,
             width: 1.0,
@@ -223,6 +228,7 @@ class _PillFilledButton extends StatelessWidget {
           shape: const StadiumBorder(),
           backgroundColor: Colors.black,
           foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 0),
           textStyle: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w800,
@@ -270,22 +276,21 @@ class _TermsText extends StatelessWidget {
   Widget build(BuildContext context) {
     const linkStyle = TextStyle(
       color: TwitterOnboardingExactScreen._twitterBlue,
-      decoration: TextDecoration.underline,
-      decorationThickness: 1.0,
+      decoration: TextDecoration.none,
     );
 
     return RichText(
-      textAlign: TextAlign.center,
+      textAlign: TextAlign.left,
       text: const TextSpan(
         style: TextStyle(
-          fontSize: 13,
+          fontSize: 15,
           height: 1.4,
           color: TwitterOnboardingExactScreen._hint,
         ),
         children: [
           TextSpan(text: "By signing up, you agree to our "),
           TextSpan(text: "Terms", style: linkStyle),
-          TextSpan(text: ", "),
+          TextSpan(text: ",\n"),
           TextSpan(text: "Privacy Policy", style: linkStyle),
           TextSpan(text: ", and "),
           TextSpan(text: "Cookie Use", style: linkStyle),
