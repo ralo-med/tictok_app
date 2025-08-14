@@ -12,7 +12,15 @@ class TikTokApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'TikTok Clone',
-      theme: ThemeData(primaryColor: const Color(0xFFFE2C55)),
+      theme: ThemeData(
+        primaryColor: const Color(0xFFFE2C55),
+        scaffoldBackgroundColor: Colors.white,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          elevation: 0,
+          surfaceTintColor: Colors.transparent,
+        ),
+      ),
       home: const TwitterOnboardingExactScreen(),
     );
   }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:tictok_app/constants/colors.dart';
 import 'package:tictok_app/constants/gaps.dart';
+import 'package:tictok_app/features/authentication/confirmation_code_screen.dart';
 import 'package:tictok_app/features/authentication/widgets/common_app_bar.dart';
 import 'package:tictok_app/features/authentication/widgets/common_buttons.dart';
 import 'package:tictok_app/features/authentication/widgets/common_text_styles.dart';
@@ -44,7 +45,12 @@ class ConfirmAccountScreen extends StatelessWidget {
 
   void _onSignUp(BuildContext context) async {
     // TODO: 실제 회원가입 API 호출
-    // 성공 시 다음 화면으로 이동 or popUntil 등
+    // 성공 시 인증 코드 화면으로 이동
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => VerifyCodeScreen(email: data.email),
+      ),
+    );
   }
 
   @override
