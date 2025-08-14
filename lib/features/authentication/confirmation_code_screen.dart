@@ -32,38 +32,16 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
   @override
   void initState() {
     super.initState();
-    _controller.addListener(_onTextChanged);
+    _controller.addListener(() {
+      setState(() => _code = _controller.text);
+    });
   }
 
   @override
   void dispose() {
-    _controller.removeListener(_onTextChanged);
     _controller.dispose();
     _focusNode.dispose();
     super.dispose();
-  }
-
-  void _onTextChanged() {
-    final digits = _controller.text.replaceAll(RegExp(r'\D'), '');
-    String fixed = digits;
-    if (digits.length > widget.length)
-      fixed = digits.substring(0, widget.length);
-
-    if (fixed != _code) {
-      setState(() => _code = fixed);
-    }
-
-    // 텍스트가 변경된 경우에만 컨트롤러 업데이트
-    if (_controller.text != fixed) {
-      final currentSelection = _controller.selection;
-      _controller.value = _controller.value.copyWith(
-        text: fixed,
-        selection: currentSelection.baseOffset <= fixed.length
-            ? currentSelection
-            : TextSelection.collapsed(offset: fixed.length),
-        composing: TextRange.empty,
-      );
-    }
   }
 
   bool get _isFilled => _code.length == widget.length;
@@ -73,7 +51,6 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
       _isLoading = true;
     });
 
-    // 2초간 대기
     await Future.delayed(const Duration(seconds: 2));
 
     if (mounted) {
@@ -81,7 +58,6 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
         _isLoading = false;
       });
 
-      // 패스워드 화면으로 이동
       Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) => const PasswordScreen(),
@@ -117,15 +93,11 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
                 ),
               ),
               Gaps.v32,
-
-              // OTP 슬롯 영역 (탭 시 포커스)
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => _focusNode.requestFocus(),
                 child: _OtpSlots(code: _code, length: widget.length),
               ),
-
-              // 숨은 TextField (실제 입력 담당)
               Offstage(
                 offstage: false,
                 child: TextField(
@@ -138,16 +110,13 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
                     FilteringTextInputFormatter.digitsOnly,
                     LengthLimitingTextInputFormatter(widget.length),
                   ],
-                  // iOS one-time-code 자동완성
                   autofillHints: const [AutofillHints.oneTimeCode],
-                  // 화면에 보이지 않도록 스타일 제거
                   decoration: const InputDecoration(border: InputBorder.none),
                   style: const TextStyle(color: Colors.transparent, height: 0),
                   cursorColor: Colors.transparent,
                   showCursor: false,
                 ),
               ),
-
               Gaps.v120,
             ],
           ),
@@ -157,7 +126,6 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
       floatingActionButton: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // 재전송 링크 (좌측 정렬)
           Padding(
             padding: const EdgeInsets.only(left: Sizes.size24),
             child: Align(
@@ -185,7 +153,6 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
   }
 }
 
-// ===== OTP 슬롯 위젯 (언더라인 6칸) =====
 class _OtpSlots extends StatelessWidget {
   const _OtpSlots({required this.code, required this.length});
 
@@ -209,7 +176,6 @@ class _OtpSlots extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const SizedBox(height: 8),
-                  // 숫자 (입력 시 표시, 아니면 공백)
                   SizedBox(
                     height: 35,
                     child: Text(
@@ -219,7 +185,6 @@ class _OtpSlots extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  // 언더라인 (더 진하게)
                   Container(
                     height: isActive ? 3 : 2,
                     decoration: BoxDecoration(
@@ -232,7 +197,6 @@ class _OtpSlots extends StatelessWidget {
             );
           }),
         ),
-        // 완료 시 체크 아이콘
         if (isComplete) ...[
           const SizedBox(height: 24),
           const Icon(

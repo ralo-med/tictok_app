@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:tictok_app/constants/colors.dart';
 
 import 'package:tictok_app/features/authentication/widgets/common_app_bar.dart';
-
 import 'package:tictok_app/features/authentication/widgets/common_text_styles.dart';
+import 'package:tictok_app/features/authentication/interests_screen_part2.dart';
 
 const interests = [
   "Fashion & beauty",
@@ -50,7 +50,13 @@ class _InterestsScreenState extends State<InterestsScreen> {
 
   void _onNext() {
     if (_selected.length < 3) return;
-    // TODO: 다음 단계로 이동
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => InterestsScreenPart2(
+          selectedCategories: _selected.toList(),
+        ),
+      ),
+    );
   }
 
   bool get _valid => _selected.length >= 3;
@@ -150,7 +156,8 @@ class _InterestsScreenState extends State<InterestsScreen> {
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
                   backgroundColor: Colors.black,
-                  disabledBackgroundColor: Colors.black.withOpacity(0.2),
+                  disabledBackgroundColor: Colors.grey[600],
+                  disabledForegroundColor: Colors.grey[400],
                   foregroundColor: Colors.white,
                   shape: const StadiumBorder(),
                   padding:
